@@ -1,0 +1,9 @@
+node_modules/
+.venv/
+.agents/kit/models/
+stills/
+silent.mp4
+audio/*.wav
+audio.m4a
+__pycache__/
+.env

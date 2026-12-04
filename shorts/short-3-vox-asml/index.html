@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>vox-collage</title>
+<style>
+  @font-face { font-family: 'Editorial'; src: url('/fonts/lora-700.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Display'; src: url('/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Body'; src: url('/fonts/inter-600-normal.woff2') format('woff2'); font-weight: 600; }
+  @font-face { font-family: 'Mono'; src: url('/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #EAE2D3; }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    background: #F2ECE1;
+    overflow: hidden;
+    color: #191714;
+    font-family: 'Body', sans-serif;
+  }
+
+  /* Subtle warm paper desk + ruled drafting lines */
+  #paper-base {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(255, 252, 244, 0.72), rgba(226, 215, 196, 0.55) 100%),
+      linear-gradient(rgba(120, 102, 78, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120, 102, 78, 0.055) 1px, transparent 1px);
+    background-size: 100% 100%, 72px 72px, 72px 72px;
+  }
+
+  /* Camera viewport -> #board moves smoothly inside #stage */
+  #camera-frame {
+    position: absolute;
+    inset: 0;
+    transform-origin: 540px 960px;
+    will-change: transform;
+  }
+
+  #board {
+    position: absolute;
+    left: 0; top: 0;
+    width: 5000px;
+    height: 5000px;
+    transform-origin: 0 0;
+  }
+
+  /* Sticker Cutout */
+  .cutout {
+    position: absolute;
+    transform-origin: center center;
+    filter: drop-shadow(0 20px 26px rgba(38, 28, 16, 0.24)) drop-shadow(0 4px 8px rgba(38, 28, 16, 0.16));
+    will-change: transform, opacity;
+  }
+  .cutout img { display: block; width: 100%; height: auto; }
+
+  /* Archival Map / Photo Frame */
+  .archival-card {
+    position: absolute;
+    background: #FAF6EE;
+    padding: 18px 18px 26px 18px;
+    border: 2px solid rgba(50, 40, 28, 0.14);
+    box-shadow: 0 22px 40px rgba(38, 28, 16, 0.20), 0 3px 8px rgba(38, 28, 16, 0.12);
+    transform-origin: center center;
+  }
+  .archival-card img { display: block; width: 100%; height: auto; }
+
+  .tape {
+    position: absolute;
+    width: 120px; height: 34px;
+    background: rgba(229, 206, 158, 0.72);
+    border-left: 2px dashed rgba(150, 128, 88, 0.25);
+    border-right: 2px dashed rgba(150, 128, 88, 0.25);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    pointer-events: none;
+  }
+
+  /* Serif Statement with cream backing strip */
+  .serif-block {
+    position: absolute;
+    font-family: 'Editorial', Georgia, serif;
+    font-weight: 700;
+    color: #191714;
+    line-height: 1.18;
+  }
+  .serif-line {
+    position: relative;
+    display: inline-block;
+    background: #FAF6EE;
+    padding: 8px 18px 10px 18px;
+    margin-bottom: 10px;
+    box-shadow: 0 8px 20px rgba(32, 24, 14, 0.14);
+    border: 1.5px solid rgba(30, 24, 18, 0.08);
+  }
+  .hl-sweep {
+    position: relative;
+    display: inline-block;
+    z-index: 1;
+  }
+  .hl-bar {
+    position: absolute;
+    left: -4px; right: -4px; bottom: 2px; height: 78%;
+    background: #FFE14D;
+    z-index: -1;
+    transform-origin: left center;
+    transform: scaleX(0);
+    border-radius: 3px;
+  }
+
+  /* Editorial Label Chip */
+  .chip {
+    position: absolute;
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #191714;
+    color: #FAF6EE;
+    font-family: 'Mono', monospace;
+    font-size: 24px;
+    letter-spacing: 1.5px;
+    padding: 12px 20px;
+    border-radius: 6px;
+    box-shadow: 0 12px 24px rgba(25, 23, 20, 0.24);
+  }
+  .chip.yellow {
+    background: #FFE14D;
+    color: #191714;
+    border: 2px solid #191714;
+  }
+  .chip.red {
+    background: #D93829;
+    color: #FAF6EE;
+  }
+
+  /* Top subtle progress ribbon */
+  #progress-bar {
+    position: absolute; top: 0; left: 0; height: 8px; width: 0%;
+    background: #D93829;
+    z-index: 50;
+  }
+
+  /* Editorial Captions (High-contrast ink tape strip) */
+  #cap-wrap {
+    position: absolute;
+    left: 72px; right: 72px;
+    top: 1410px;
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 16px;
+    z-index: 40;
+    pointer-events: none;
+  }
+  .cap-pill {
+    display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px;
+    background: rgba(25, 23, 20, 0.92);
+    padding: 16px 28px;
+    border-radius: 12px;
+    box-shadow: 0 14px 30px rgba(20, 16, 12, 0.30);
+    border: 2px solid rgba(250, 246, 238, 0.16);
+  }
+  .cap-word {
+    font-family: 'Display', sans-serif;
+    font-size: 52px;
+    line-height: 1.1;
+    color: #F5EFE4;
+    display: inline-block;
+    transform-origin: center bottom;
+  }
+  .cap-word.active {
+    color: #191714;
+    background: #FFE14D;
+    padding: 0 10px;
+    border-radius: 6px;
+    transform: scale(1.06) translateY(-2px);
+  }
+
+  /* Tactile paper grain + soft edge vignette */
+  #grain {
+    position: absolute; inset: 0;
+    opacity: 0.22;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 60;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+  #vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 45%, transparent 56%, rgba(46, 36, 22, 0.30) 100%);
+    pointer-events: none;
+    z-index: 61;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="paper-base"></div>
+  <div id="camera-frame">
+    <div id="board"></div>
+  </div>
+  <div id="progress-bar"></div>
+  <div id="cap-wrap"></div>
+  <div id="grain"></div>
+  <div id="vignette"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
