@@ -1,0 +1,38 @@
+[
+  {
+    "i": 0,
+    "speaker": "HEINZ",
+    "voice": "hi-IN-MadhurNeural",
+    "text": "Agar Heinz ne chori ki toh samaj ke log kya kahenge? Aur agar har koi rules todne lage toh kya hoga?",
+    "tts": "अगर Heinz ने चोरी की तो समाज के लोग क्या कहेंगे? और अगर हर कोई rules तोड़ने लगे तो क्या होगा?",
+    "start": 0.0,
+    "dur": 6.602
+  },
+  {
+    "i": 1,
+    "speaker": "SABA",
+    "voice": "hi-IN-SwaraNeural",
+    "text": "Yahi soch hai Level 2: Conventional Morality, jahan zyadaatar teens aur bade log samaj ke hisaab se faisla lete hain!",
+    "tts": "यही सोच है Level 2: Conventional Morality, जहाँ ज़्यादातर teens और बड़े लोग समाज के हिसाब से फैसला लेते हैं!",
+    "start": 6.802,
+    "dur": 7.689
+  },
+  {
+    "i": 2,
+    "speaker": "SABA",
+    "voice": "hi-IN-SwaraNeural",
+    "text": "Stage 3 hai Good Boy Good Girl Orientation: doosron ki tareef paana aur rishte bachana, taaki log humein achha kahein.",
+    "tts": "Stage 3 है Good Boy Good Girl Orientation: दूसरों की तारीफ पाना और रिश्ते बचाना, ताकि लोग हमें अच्छा कहें।",
+    "start": 14.691,
+    "dur": 7.646
+  },
+  {
+    "i": 3,
+    "speaker": "SABA",
+    "voice": "hi-IN-SwaraNeural",
+    "text": "Aur Stage 4 hai Law and Order: niyam aur duty sabse upar hain, taaki poore samaj mein shanti aur system bana rahe!",
+    "tts": "और Stage 4 है Law and Order: नियम और duty सबसे ऊपर हैं, ताकि पूरे समाज में शांति और system बना रहे!",
+    "start": 22.477,
+    "dur": 7.562
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "i": 0,
+    "speaker": "HEINZ",
+    "voice": "hi-IN-MadhurNeural",
+    "text": "Par agar koi law hi galat ho aur kisi insaan ki jaan le raha ho, toh kya law ko todna sahi hai?",
+    "tts": "पर अगर कोई law ही गलत हो और किसी इंसान की जान ले रहा हो, तो क्या law को तोड़ना सही है?",
+    "start": 0.0,
+    "dur": 5.341
+  },
+  {
+    "i": 1,
+    "speaker": "SABA",
+    "voice": "hi-IN-SwaraNeural",
+    "text": "Ab aata hai Level 3: Post-Conventional Morality, jahan insaan rules se upar uthkar apne inner ethics par chalta hai!",
+    "tts": "अब आता है Level 3: Post-Conventional Morality, जहाँ इंसान rules से ऊपर उठकर अपने inner ethics पर चलता है!",
+    "start": 5.541,
+    "dur": 7.39
+  },
+  {
+    "i": 2,
+    "speaker": "SABA",
+    "voice": "hi-IN-SwaraNeural",
+    "text": "Stage 5 hai Social Contract: laws insaan ki bhalai ke liye bane hain, isliye human rights ke liye rules badle bhi ja sakte hain.",
+    "tts": "Stage 5 है Social Contract: laws इंसान की भलाई के लिए बने हैं, इसलिए human rights के लिए rules बदले भी जा सकते हैं।",
+    "start": 13.131,
+    "dur": 8.12
+  },
+  {
+    "i": 3,
+    "speaker": "SABA",
+    "voice": "hi-IN-SwaraNeural",
+    "text": "Aur sabse rare Stage 6 hai Universal Ethical Principles: apni conscience ki aawaz, ki insaani jaan har law aur paise se badi hai!",
+    "tts": "और सबसे rare Stage 6 है Universal Ethical Principles: अपनी conscience की आवाज़, कि इंसानी जान हर law और पैसे से बड़ी है!",
+    "start": 21.391,
+    "dur": 8.734
+  }
+]

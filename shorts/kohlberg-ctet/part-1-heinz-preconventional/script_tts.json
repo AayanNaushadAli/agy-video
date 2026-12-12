@@ -1,0 +1,6 @@
+[
+  {"speaker": "HEINZ", "voice": "hi-IN-MadhurNeural", "tts": "मेरी wife की जान खतरे में है, पर chemist दवाई के 10 गुना पैसे मांग रहा है! क्या मैं चोरी कर लूं?"},
+  {"speaker": "SABA", "voice": "hi-IN-SwaraNeural", "tts": "यही है Lawrence Kohlberg का famous Heinz Dilemma, जहाँ yes या no नहीं, आपका reason देखा जाता है।"},
+  {"speaker": "SABA", "voice": "hi-IN-SwaraNeural", "tts": "Level 1 है Pre-Conventional Morality, 4 से 10 साल: Stage 1 में सिर्फ डर है, चोरी मत करो वरना police jail भेज देगी!"},
+  {"speaker": "HEINZ", "voice": "hi-IN-MadhurNeural", "tts": "और Stage 2 है Tit for Tat या Self-Interest: अगर मैं मदद करूंगा, तो बदले में मुझे क्या फायदा मिलेगा?"}
+]

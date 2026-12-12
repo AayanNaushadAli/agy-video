@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Piaget Moral Story Studio</title>
+<style>
+  @font-face { font-family: 'Editorial'; src: url('/fonts/lora-700.woff2') format('woff2'); font-weight: 700; }
+  @font-face { font-family: 'Display'; src: url('/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+  @font-face { font-family: 'Body'; src: url('/fonts/inter-600-normal.woff2') format('woff2'); font-weight: 600; }
+  @font-face { font-family: 'Mono'; src: url('/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0B132B; }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    background:
+      radial-gradient(circle at 65% 28%, rgba(46, 196, 182, 0.16), transparent 52%),
+      radial-gradient(circle at 25% 78%, rgba(255, 107, 74, 0.14), transparent 50%),
+      linear-gradient(170deg, #0B132B 0%, #14213D 55%, #0F172A 100%);
+    overflow: hidden;
+    color: #F8FAFC;
+    font-family: 'Body', sans-serif;
+  }
+
+  /* Subtle modern blueprint grid */
+  #studio-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+    pointer-events: none;
+  }
+
+  #camera-frame {
+    position: absolute;
+    inset: 0;
+    transform-origin: 540px 760px;
+    will-change: transform;
+  }
+
+  #board {
+    position: absolute;
+    left: 0; top: 0;
+    width: 5200px;
+    height: 2200px;
+    transform-origin: 0 0;
+  }
+
+  /* Foreground Standing Presenter Overlay */
+  #presenter-layer {
+    position: absolute;
+    left: 20px;
+    top: 865px;
+    width: 390px;
+    height: 620px;
+    z-index: 25;
+    pointer-events: none;
+    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+  }
+
+  /* Modern Glassmorphic UI Tags & Headline Banners */
+  .glass-pill {
+    position: absolute;
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(15, 23, 42, 0.84);
+    border: 2px solid rgba(46, 196, 182, 0.55);
+    color: #2EC4B6;
+    font-family: 'Mono', monospace;
+    font-size: 22px;
+    letter-spacing: 1.5px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+  .glass-pill.coral {
+    border-color: rgba(255, 107, 74, 0.75);
+    color: #FF8A6F;
+    background: rgba(30, 20, 26, 0.88);
+  }
+
+  .hero-title {
+    position: absolute;
+    font-family: 'Display', sans-serif;
+    font-weight: 800;
+    color: #F8FAFC;
+    line-height: 1.12;
+    text-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  }
+  .accent-mint {
+    color: #2EC4B6;
+  }
+  .accent-coral {
+    color: #FF6B4A;
+  }
+
+  .story-panel {
+    position: absolute;
+    background: rgba(20, 33, 61, 0.78);
+    border: 2px solid rgba(148, 163, 184, 0.24);
+    border-radius: 24px;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+  }
+
+  #progress-bar {
+    position: absolute; top: 0; left: 0; height: 8px; width: 0%;
+    background: linear-gradient(90deg, #2EC4B6, #FF6B4A);
+    z-index: 50;
+  }
+
+  /* Modern Frosted Captions (No yellow box!) */
+  #cap-wrap {
+    position: absolute;
+    left: 64px; right: 64px;
+    top: 1495px;
+    display: flex; justify-content: center; flex-wrap: wrap;
+    z-index: 40;
+    pointer-events: none;
+  }
+  .cap-pill {
+    display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px 16px;
+    background: rgba(11, 19, 43, 0.90);
+    padding: 16px 28px;
+    border-radius: 18px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.50);
+    border: 2px solid rgba(46, 196, 182, 0.35);
+  }
+  .cap-word {
+    font-family: 'Display', sans-serif;
+    font-size: 48px;
+    line-height: 1.12;
+    color: #E2E8F0;
+    display: inline-block;
+  }
+  .cap-word.active {
+    color: #0B132B;
+    background: #2EC4B6;
+    padding: 0 12px;
+    border-radius: 8px;
+    transform: scale(1.06) translateY(-2px);
+  }
+
+  #vignette {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 42%, transparent 58%, rgba(4, 8, 20, 0.55) 100%);
+    pointer-events: none;
+    z-index: 60;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="studio-grid"></div>
+  <div id="camera-frame">
+    <div id="board"></div>
+  </div>
+  <div id="presenter-layer"></div>
+  <div id="progress-bar"></div>
+  <div id="cap-wrap"></div>
+  <div id="vignette"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

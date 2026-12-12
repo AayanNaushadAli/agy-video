@@ -1,0 +1,38 @@
+[
+  {
+    "i": 0,
+    "speaker": "SABA",
+    "voice": "hi-IN-SwaraNeural",
+    "text": "Kohlberg ke 3 Levels aur 6 Stages fixed order mein chalte hain; koi stage skip nahi hoti, aur har insaan Stage 6 tak nahi pahunchta.",
+    "tts": "Kohlberg के 3 Levels और 6 Stages fixed order में चलते हैं, कोई stage skip नहीं होती, और हर इंसान Stage 6 तक नहीं पहुंचता।",
+    "start": 0.0,
+    "dur": 8.389
+  },
+  {
+    "i": 1,
+    "speaker": "HEINZ",
+    "voice": "hi-IN-MadhurNeural",
+    "text": "Par kya jo sahi baat jaanta hai, woh hamesha sahi kaam bhi kare? Moral Reasoning aur Moral Behavior alag ho sakte hain!",
+    "tts": "पर क्या जो सही बात जानता है, वह हमेशा सही काम भी करे? Moral Reasoning और Moral Behavior अलग हो सकते हैं!",
+    "start": 8.529,
+    "dur": 7.729
+  },
+  {
+    "i": 2,
+    "speaker": "SABA",
+    "voice": "hi-IN-SwaraNeural",
+    "text": "Aur sabse bada sawal Carol Gilligan ne uthaya, kyunki Kohlberg ne apni study sirf ladkon par ki thi!",
+    "tts": "और सबसे बड़ा सवाल Carol Gilligan ने उठाया, क्योंकि Kohlberg ने अपनी study सिर्फ लड़कों पर की थी!",
+    "start": 16.459,
+    "dur": 6.552
+  },
+  {
+    "i": 3,
+    "speaker": "SABA",
+    "voice": "hi-IN-SwaraNeural",
+    "text": "Gilligan ne kaha: ladke abstract Justice par dhyan dete hain, par ladkiyan Ethics of Care aur empathy se sochti hain, aur dono barabar mature hain!",
+    "tts": "Gilligan ने कहा: लड़के abstract Justice पर ध्यान देते हैं, पर लड़कियां Ethics of Care और empathy से सोचती हैं, और दोनों बराबर mature हैं!",
+    "start": 23.211,
+    "dur": 9.154
+  }
+]
