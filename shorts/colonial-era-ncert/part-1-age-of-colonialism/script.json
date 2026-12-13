@@ -1,0 +1,28 @@
+{
+  "topic": "Topic 1: The Age of Colonialism (NCERT Class 8 Ch. 4, pp. 84-87)",
+  "duration": 44.0,
+  "mode": "silent_video_only",
+  "beats": [
+    {
+      "id": "subtopic_1_1",
+      "title": "What Is Colonialism?",
+      "start": 0.0,
+      "end": 14.0,
+      "hinglish": "Colonialism sirf kisi desh par kabza karna nahi tha — iska ek poora system tha: political control, settlements banana, aur apne economic aur cultural rules thopna. Vaise toh yeh 1st millennium BCE ke empires se chala aa raha tha, par 15th century mein Europe ne poori duniya mein iska sabse bada daur shuru kiya!"
+    },
+    {
+      "id": "subtopic_1_2",
+      "title": "Why Europe Expanded (4 Drivers)",
+      "start": 14.0,
+      "end": 28.5,
+      "hinglish": "Par Europe achanak Asia, Africa aur Americas par kabza karne kyun nikla? Chaar bade reasons the: Pehla, European powers mein power aur territory ki race. Doosra, naye resources, markets aur seedha plunder. Teesra, local logon ko Christianity mein convert karna. Aur chautha, nayi lands aur geography ki scientific khoj."
+    },
+    {
+      "id": "subtopic_1_3",
+      "title": "Civilising Mission Myth vs. Reality",
+      "start": 28.5,
+      "end": 44.0,
+      "hinglish": "Colonisers ne duniya ko kaha ki woh 'progress' aur 'civilising mission' le kar aaye hain — aur natives ko 'savage' ya 'primitive' dikhaya. Par asliyat bilkul ulta thi: azaadi chhini, resources loote gaye, aur modern tech jaise telegraph ne bhi sirf colonisers ko fayda diya — jab tak World War II ke baad azaadi ki lehar nahi aayi!"
+    }
+  ]
+}

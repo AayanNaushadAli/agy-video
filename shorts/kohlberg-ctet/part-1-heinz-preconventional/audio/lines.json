@@ -1,0 +1,38 @@
+[
+  {
+    "i": 0,
+    "speaker": "HEINZ",
+    "voice": "hi-IN-MadhurNeural",
+    "text": "Meri wife ki jaan khatre mein hai, par chemist dawai ke 10 guna paise maang raha hai! Kya main chori kar loon?",
+    "tts": "मेरी wife की जान खतरे में है, पर chemist दवाई के 10 गुना पैसे मांग रहा है! क्या मैं चोरी कर लूं?",
+    "start": 0.0,
+    "dur": 7.149
+  },
+  {
+    "i": 1,
+    "speaker": "SABA",
+    "voice": "hi-IN-SwaraNeural",
+    "text": "Yahi hai Lawrence Kohlberg ka famous Heinz Dilemma, jahan 'yes' ya 'no' nahi, aapka reason dekha jaata hai.",
+    "tts": "यही है Lawrence Kohlberg का famous Heinz Dilemma, जहाँ yes या no नहीं, आपका reason देखा जाता है।",
+    "start": 7.349,
+    "dur": 6.717
+  },
+  {
+    "i": 2,
+    "speaker": "SABA",
+    "voice": "hi-IN-SwaraNeural",
+    "text": "Level 1 hai Pre-Conventional Morality, 4 se 10 saal: Stage 1 mein sirf darr hai — chori mat karo warna police jail bhej degi!",
+    "tts": "Level 1 है Pre-Conventional Morality, 4 से 10 साल: Stage 1 में सिर्फ डर है, चोरी मत करो वरना police jail भेज देगी!",
+    "start": 14.206,
+    "dur": 8.375
+  },
+  {
+    "i": 3,
+    "speaker": "HEINZ",
+    "voice": "hi-IN-MadhurNeural",
+    "text": "Aur Stage 2 hai Tit for Tat ya Self-Interest: agar main madad karunga, toh badle mein mujhe kya fayda milega?",
+    "tts": "और Stage 2 है Tit for Tat या Self-Interest: अगर मैं मदद करूंगा, तो बदले में मुझे क्या फायदा मिलेगा?",
+    "start": 22.781,
+    "dur": 6.378
+  }
+]

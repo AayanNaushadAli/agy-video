@@ -1,9 +1,21 @@
+# Dependencies & virtualenvs
 node_modules/
 .venv/
 .agents/kit/models/
-stills/
-silent.mp4
-audio/*.wav
-audio.m4a
 __pycache__/
+*.pyc
 .env
+
+# OAuth secrets & local credentials (NEVER commit)
+client_secret.json
+*client_secret*.json
+client_seceret.json
+token.json
+
+# Heavy media & temporary renders
+stills/
+*.mp4
+*.tmp.mp4
+*.wav
+*.m4a
+*.mp3
